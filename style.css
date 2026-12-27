@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif; margin: 0; background: linear-gradient(180deg, #050816, #101a3d 60%, #1b2a5e); color: #fff; min-height: 100vh; }
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.star { position: absolute; background: #fff; border-radius: 50%; animation: twinkle 2s infinite alternate; }
+@keyframes twinkle { from { opacity: .2; transform: scale(.7); } to { opacity: 1; transform: scale(1.25); } }
+.hero { position: relative; z-index: 1; text-align: center; padding: 44px 16px 20px; }
+.hero h1 { font-size: 2.6rem; margin: 0; }
+.subtitle { font-size: 1.3rem; color: #ffd54f; font-weight: bold; }
+main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 10px 16px 30px; }
+h2 { color: #ffd54f; font-size: 1.7rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.card { background: rgba(255,255,255,.09); border: 1.5px solid rgba(255,255,255,.22); border-radius: 18px; padding: 20px; text-align: center; cursor: pointer; transition: .25s; }
+.card:hover { transform: translateY(-5px) scale(1.02); background: rgba(255,255,255,.16); box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+.planet { width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 12px; box-shadow: inset -14px -10px 24px rgba(0,0,0,.45), 0 0 24px rgba(255,255,255,.25); }
+.icon { font-size: 2.6rem; }
+.fact-box, .panel { background: rgba(255,255,255,.1); border: 1.5px dashed #ffd54f; border-radius: 16px; padding: 20px; margin: 20px 0; text-align: center; font-size: 1.1rem; line-height: 1.6; }
+button { background: linear-gradient(135deg, #ff8f00, #ffb300); color: #201400; border: none; padding: 12px 22px; border-radius: 30px; font-size: 1.05rem; font-weight: bold; cursor: pointer; margin: 6px; transition: .2s; }
+button:hover { transform: scale(1.05); }
+button.option { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.4); display: block; width: min(420px, 92%); margin: 10px auto; }
+button.option.correct { background: #2e7d32; }
+button.option.wrong { background: #c62828; }
+.score { color: #ffd54f; font-size: 1.15rem; }
+footer { position: relative; z-index: 1; text-align: center; padding: 24px; opacity: .85; }
