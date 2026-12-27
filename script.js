@@ -258,3 +258,45 @@ document.addEventListener('click', event => {
   if (el.closest && el.closest('.card')) { popSound(); return; }
   if (el.tagName === 'BUTTON') whooshSound();
 });
+
+// Real photos from NASA / Wikimedia Commons (public domain)
+const wiki = name => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + name + '?width=700';
+const spacePhotos = {
+  Mercury: wiki('Mercury_in_color_-_Prockter07-edit1.jpg'),
+  Venus: wiki('Venus-real_color.jpg'),
+  Earth: wiki('The_Earth_seen_from_Apollo_17.jpg'),
+  Mars: wiki('OSIRIS_Mars_true_color.jpg'),
+  Jupiter: wiki('Jupiter_and_its_shrunken_Great_Red_Spot.jpg'),
+  Saturn: wiki('Saturn_during_Equinox.jpg'),
+  Uranus: wiki('Uranus2.jpg'),
+  Neptune: wiki('Neptune_Full.jpg'),
+  'The Sun': wiki('The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg'),
+  'The Moon': wiki('FullMoon2010.jpg'),
+  Nebula: wiki('Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg'),
+  Galaxies: wiki('Andromeda_Galaxy_(with_h-alpha).jpg'),
+  'Milky Way': wiki('Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg'),
+  Stars: wiki('Hyades.jpg')
+};
+// put photo inside planet circle, gradient stays as fallback if image fails
+document.querySelectorAll('#planetGrid .card').forEach(card => {
+  const name = card.querySelector('h3').textContent.trim();
+  const circle = card.querySelector('.planet');
+  if (spacePhotos[name] && circle) {
+    const img = document.createElement('img');
+    img.src = spacePhotos[name]; img.alt = name + ' photo'; img.className = 'planet-photo'; img.loading = 'lazy';
+    img.onerror = () => img.remove();
+    circle.appendChild(img);
+  }
+});
+// add photo on top of learn-topic cards and stars/galaxies cards
+document.querySelectorAll('.card').forEach(card => {
+  const heading = card.querySelector('h3'); if (!heading) return;
+  const title = heading.textContent.replace(/[^a-zA-Z ]/g, '').trim();
+  const key = Object.keys(spacePhotos).find(k => title.includes(k));
+  if (key && !card.querySelector('.topic-photo')) {
+    const img = document.createElement('img');
+    img.src = spacePhotos[key]; img.alt = key + ' photo'; img.className = 'topic-photo'; img.loading = 'lazy';
+    img.onerror = () => img.remove();
+    card.prepend(img);
+  }
+});
