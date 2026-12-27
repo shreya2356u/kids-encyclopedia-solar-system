@@ -52,3 +52,13 @@ h1,h2,h3 { font-family:'Fredoka','Nunito',sans-serif; letter-spacing:.3px; }
 .card:hover { border-color:#ffd54f; }
 .panel { box-shadow:0 14px 34px rgba(0,0,0,.35); }
 button { box-shadow:0 6px 16px rgba(255,143,0,.35); }
+@keyframes rise { from{opacity:0;transform:translateY(28px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+.hero,section { animation:rise .8s ease both; }
+section:nth-of-type(2){animation-delay:.12s} section:nth-of-type(3){animation-delay:.2s}
+.card { transition:.3s; }
+.card:hover { transform:translateY(-8px) rotate(-1deg) scale(1.03); }
+.panel { transition:.3s; }
+.panel:hover { transform:translateY(-3px); }
+.memory-card { transition:.3s; }
+.memory-card:hover { transform:scale(1.07) rotate(2deg); }
+button:active { transform:scale(.95); }
