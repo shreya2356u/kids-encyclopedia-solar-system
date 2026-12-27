@@ -94,3 +94,105 @@ function showQuestion() {
 }
 document.getElementById('nextBtn').addEventListener('click', () => { current++; showQuestion(); });
 showQuestion();
+
+// Game 2: Match the Planet (memory cards)
+const memoryEmojis = ['🌍','🔴','🪐','⭐','🌙','☀️'];
+let firstCard = null, lockBoard = false, pairsFound = 0, moves = 0;
+function startMemory() {
+  firstCard = null; pairsFound = 0; moves = 0;
+  document.getElementById('pairs').textContent = 0;
+  document.getElementById('moves').textContent = 0;
+  document.getElementById('memoryMsg').textContent = '';
+  const cards = [...memoryEmojis, ...memoryEmojis].sort(() => Math.random() - 0.5);
+  const gridBox = document.getElementById('memoryGrid');
+  gridBox.innerHTML = '';
+  cards.forEach(emoji => {
+    const card = document.createElement('button');
+    card.className = 'memory-card';
+    card.textContent = '❓';
+    card.dataset.emoji = emoji;
+    card.addEventListener('click', () => {
+      if (lockBoard || card.classList.contains('open') || card.classList.contains('matched')) return;
+      card.textContent = emoji;
+      card.classList.add('open');
+      if (!firstCard) { firstCard = card; return; }
+      moves++; document.getElementById('moves').textContent = moves;
+      if (firstCard.dataset.emoji === emoji) {
+        firstCard.classList.add('matched'); card.classList.add('matched');
+        firstCard = null; pairsFound++;
+        document.getElementById('pairs').textContent = pairsFound;
+        if (pairsFound === 6) document.getElementById('memoryMsg').textContent = '🎉 You matched all planets in ' + moves + ' moves!';
+      } else {
+        lockBoard = true;
+        const a = firstCard; firstCard = null;
+        setTimeout(() => { a.textContent = '❓'; card.textContent = '❓'; a.classList.remove('open'); card.classList.remove('open'); lockBoard = false; }, 800);
+      }
+    });
+    gridBox.appendChild(card);
+  });
+}
+document.getElementById('memoryRestart').addEventListener('click', startMemory);
+startMemory();
+
+// Game 3: Guess the Planet from clues
+const clues = [
+  { clue: 'I am red and called the Red Planet. Who am I?', options: ['Mars','Venus','Earth'], answer: 0 },
+  { clue: 'I have big beautiful rings around me. Who am I?', options: ['Jupiter','Saturn','Mercury'], answer: 1 },
+  { clue: 'I am the biggest planet of all. Who am I?', options: ['Neptune','Earth','Jupiter'], answer: 2 },
+  { clue: 'You live on me and I have oceans. Who am I?', options: ['Earth','Mars','Uranus'], answer: 0 },
+  { clue: 'I am the hottest planet and spin backwards. Who am I?', options: ['Mercury','Venus','Saturn'], answer: 1 },
+  { clue: 'I roll on my side around the Sun. Who am I?', options: ['Neptune','Jupiter','Uranus'], answer: 2 }
+];
+let clueIndex = 0, guessScore = 0, clueAnswered = false;
+function showClue() {
+  clueAnswered = false;
+  document.getElementById('guessFeedback').textContent = '';
+  if (clueIndex >= clues.length) {
+    document.getElementById('clue').textContent = '🎉 Game finished! Your score is ' + guessScore + ' out of ' + clues.length;
+    document.getElementById('guessOptions').innerHTML = '';
+    return;
+  }
+  const item = clues[clueIndex];
+  document.getElementById('clue').textContent = 'Clue: ' + item.clue;
+  const box = document.getElementById('guessOptions'); box.innerHTML = '';
+  item.options.forEach((option, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'option'; btn.textContent = option;
+    btn.addEventListener('click', () => {
+      if (clueAnswered) return; clueAnswered = true;
+      if (index === item.answer) { btn.classList.add('correct'); guessScore++; document.getElementById('guessFeedback').textContent = '✅ Correct!'; }
+      else { btn.classList.add('wrong'); document.getElementById('guessFeedback').textContent = '❌ It was ' + item.options[item.answer] + '.'; }
+      document.getElementById('guessScore').textContent = guessScore;
+    });
+    box.appendChild(btn);
+  });
+}
+document.getElementById('guessNext').addEventListener('click', () => { clueIndex++; showClue(); });
+showClue();
+
+// Game 4: Catch the Star
+let catchScore = 0, catchTimer = null, catchTimeLeft = 20;
+const catchStar = document.getElementById('catchStar');
+function moveStar() {
+  const area = document.getElementById('catchArea');
+  catchStar.style.left = Math.random() * (area.clientWidth - 70) + 'px';
+  catchStar.style.top = Math.random() * (area.clientHeight - 70) + 'px';
+}
+catchStar.addEventListener('click', () => { catchScore++; document.getElementById('catchScore').textContent = catchScore; moveStar(); });
+document.getElementById('catchStart').addEventListener('click', () => {
+  catchScore = 0; catchTimeLeft = 20;
+  document.getElementById('catchScore').textContent = 0;
+  document.getElementById('catchTime').textContent = 20;
+  document.getElementById('catchMsg').textContent = 'Go! Catch the star!';
+  catchStar.style.display = 'block'; moveStar();
+  clearInterval(catchTimer);
+  catchTimer = setInterval(() => {
+    catchTimeLeft--;
+    document.getElementById('catchTime').textContent = catchTimeLeft;
+    if (catchTimeLeft <= 0) {
+      clearInterval(catchTimer);
+      catchStar.style.display = 'none';
+      document.getElementById('catchMsg').textContent = '⏰ Time up! You caught the star ' + catchScore + ' times!';
+    }
+  }, 1000);
+});
