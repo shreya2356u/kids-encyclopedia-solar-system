@@ -8,10 +8,14 @@
 </head>
 <body>
 <div class="stars" id="stars"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star delay"></div>
 <header class="hero">
+<div class="mascot">👩‍🚀</div>
 <h1>🚀 Kids Encyclopedia</h1>
 <p class="subtitle">Our Solar System — planets, stars and galaxies!</p>
-<p>Tap a planet card to discover its fun facts. 🌟</p>
+<p class="hello">Hi, space explorer! Tap a planet card to discover its fun facts. 🌟</p>
+<div class="floating-planets"><span class="float p1">🪐</span><span class="float p2">🌍</span><span class="float p3">🔴</span><span class="float p4">⭐</span><span class="float p5">🌙</span></div>
 </header>
 <main>
 <section>
@@ -22,10 +26,10 @@
 <section>
 <h2>⭐ Stars &amp; Galaxies</h2>
 <div class="grid">
-<article class="card"><div class="icon">☀️</div><h3>The Sun</h3><p>Our Sun is a star! It gives us light and warmth. About 1.3 million Earths could fit inside it.</p></article>
-<article class="card"><div class="icon">✨</div><h3>Stars</h3><p>Stars are giant balls of hot, glowing gas. They look tiny because they are very, very far away.</p></article>
-<article class="card"><div class="icon">🌌</div><h3>Galaxies</h3><p>A galaxy is a huge family of stars, gas and dust held together by gravity.</p></article>
-<article class="card"><div class="icon">🥛</div><h3>Milky Way</h3><p>We live in the Milky Way galaxy. It has more than 100 billion stars!</p></article>
+<article class="card bounce"><div class="icon">☀️</div><h3>The Sun</h3><p>Our Sun is a star! It gives us light and warmth. About 1.3 million Earths could fit inside it.</p></article>
+<article class="card bounce"><div class="icon">✨</div><h3>Stars</h3><p>Stars are giant balls of hot, glowing gas. They look tiny because they are very, very far away.</p></article>
+<article class="card bounce"><div class="icon">🌌</div><h3>Galaxies</h3><p>A galaxy is a huge family of stars, gas and dust held together by gravity.</p></article>
+<article class="card bounce"><div class="icon">🥛</div><h3>Milky Way</h3><p>We live in the Milky Way galaxy. It has more than 100 billion stars!</p></article>
 </div>
 </section>
 <section class="panel">
@@ -33,13 +37,37 @@
 <p id="funFact">Press the button for a space fun fact!</p>
 <button id="factBtn">🎲 New Fun Fact</button>
 </section>
-<section class="panel">
-<h2>🎮 Space Quiz</h2>
+<section class="panel game">
+<h2>🎮 Game 1: Space Quiz</h2>
 <p class="score">Score: <strong id="score">0</strong> / <span id="total">0</span></p>
 <p id="question"></p>
 <div id="options"></div>
 <p id="feedback"></p>
 <button id="nextBtn">Next Question ➡️</button>
+</section>
+<section class="panel game">
+<h2>🧠 Game 2: Match the Planet</h2>
+<p>Flip two cards and find the matching planet pair!</p>
+<p class="score">Pairs found: <strong id="pairs">0</strong> / 6 &nbsp; Moves: <strong id="moves">0</strong></p>
+<div class="memory-grid" id="memoryGrid"></div>
+<p id="memoryMsg"></p>
+<button id="memoryRestart">🔄 Play Again</button>
+</section>
+<section class="panel game">
+<h2>🔍 Game 3: Guess the Planet</h2>
+<p class="score">Score: <strong id="guessScore">0</strong></p>
+<p id="clue"></p>
+<div id="guessOptions"></div>
+<p id="guessFeedback"></p>
+<button id="guessNext">Next Clue ➡️</button>
+</section>
+<section class="panel game">
+<h2>⭐ Game 4: Catch the Star</h2>
+<p>Click the star as many times as you can in 20 seconds!</p>
+<p class="score">Score: <strong id="catchScore">0</strong> &nbsp; Time: <strong id="catchTime">20</strong>s</p>
+<div class="catch-area" id="catchArea"><button id="catchStar" class="catch-star" style="display:none">⭐</button></div>
+<button id="catchStart">▶️ Start Game</button>
+<p id="catchMsg"></p>
 </section>
 </main>
 <footer>Made with ❤️ by Shreya Mohanty for young space explorers</footer>
