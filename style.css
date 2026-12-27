@@ -21,3 +21,23 @@ button.option.correct { background: #2e7d32; }
 button.option.wrong { background: #c62828; }
 .score { color: #ffd54f; font-size: 1.15rem; }
 footer { position: relative; z-index: 1; text-align: center; padding: 24px; opacity: .85; }
+.mascot { font-size: 4rem; animation: bounce 1.6s infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.hero h1 { background: linear-gradient(90deg,#ffd54f,#ff8a65,#ba68c8,#4fc3f7); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 3rem; }
+.hello { font-size: 1.15rem; }
+.shooting-star { position: fixed; top: 60px; right: -140px; width: 130px; height: 3px; background: linear-gradient(90deg,#fff,transparent); border-radius: 3px; transform: rotate(-18deg); z-index: 0; animation: shoot 5s linear infinite; }
+.shooting-star.delay { top: 180px; animation-delay: 2.6s; }
+@keyframes shoot { 0% { transform: translateX(0) rotate(-18deg); opacity: 0; } 8% { opacity: 1; } 28% { transform: translateX(-110vw) rotate(-18deg); opacity: 0; } 100% { opacity: 0; } }
+.floating-planets { display: flex; justify-content: center; gap: 26px; font-size: 2.4rem; margin-top: 14px; }
+.float { animation: floaty 3s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(255,213,79,.75)); }
+.p2 { animation-delay: .5s; } .p3 { animation-delay: 1s; } .p4 { animation-delay: 1.4s; } .p5 { animation-delay: .8s; }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-16px) rotate(5deg); } }
+.card.bounce:hover .icon { display: inline-block; animation: bounce .7s infinite; }
+.planet { position: relative; animation: floaty 4s ease-in-out infinite; }
+.game { border-color: #ba68c8; background: rgba(186,104,200,.12); }
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 440px; margin: 16px auto; }
+.memory-card { font-size: 2rem; padding: 20px 0; background: linear-gradient(135deg,#3949ab,#7b1fa2); color: #fff; border-radius: 14px; }
+.memory-card.open { background: #fff; }
+.memory-card.matched { background: #2e7d32; transform: scale(1.05); }
+.catch-area { position: relative; height: 260px; background: rgba(0,0,0,.35); border: 2px dashed #ffd54f; border-radius: 16px; margin: 14px auto; max-width: 560px; overflow: hidden; }
+.catch-star { position: absolute; font-size: 2.6rem; background: none; padding: 4px; filter: drop-shadow(0 0 14px gold); animation: bounce .8s infinite; }
