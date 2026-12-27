@@ -30,3 +30,12 @@ Live demo: https://shreya2356u.github.io/kids-encyclopedia-solar-system/
 In future I want to add more topics like moon, rockets and astronauts, and also add levels in the quiz.
 
 Made by Shreya Mohanty
+
+## New update - more games and graphics
+
+I improved the design with bright colours, shooting stars, floating planets and a mascot heading so kids like it more. Now there are 4 games in total:
+
+1. Space Quiz - questions with score
+2. Match the Planet - memory card game
+3. Guess the Planet - guess from clues
+4. Catch the Star - click the star game with timer
