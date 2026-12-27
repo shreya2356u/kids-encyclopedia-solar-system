@@ -196,3 +196,65 @@ document.getElementById('catchStart').addEventListener('click', () => {
     }
   }, 1000);
 });
+
+// Learn about space topics - simple words for kids
+const topics = [
+  ['☀️ The Sun','The Sun is our nearest star. It is a huge ball of hot gas. It gives Earth light and heat, and plants need sunlight to grow.'],
+  ['🌙 The Moon','The Moon goes around Earth. It does not make its own light, it reflects sunlight. Its shape looks different on different nights.'],
+  ['🪨 Mercury','Mercury is the smallest planet and closest to the Sun. It has many craters, like the Moon.'],
+  ['🌟 Venus','Venus is very hot and covered with thick clouds. It is the brightest planet we see in the sky.'],
+  ['🌍 Earth','Earth is our home. It has water, air and land, so plants, animals and humans can live here.'],
+  ['🔴 Mars','Mars is called the Red Planet because its dust looks red. Scientists send robots there to learn about it.'],
+  ['🟠 Jupiter','Jupiter is the biggest planet. It has a giant storm called the Great Red Spot.'],
+  ['🪐 Saturn','Saturn has beautiful rings made of ice and rock. It is a gas planet, not solid like Earth.'],
+  ['🔵 Uranus','Uranus is a cold blue-green planet. It rolls on its side as it goes around the Sun.'],
+  ['💙 Neptune','Neptune is far, cold and very windy. It is the last planet in our solar system.'],
+  ['✨ Stars','Stars are huge balls of hot glowing gas. They look small because they are very far away.'],
+  ['🌫️ Nebula','A nebula is a giant cloud of gas and dust in space. New stars are born inside nebulas.'],
+  ['🌌 Galaxies','A galaxy is a huge family of stars, gas and dust. There are billions of galaxies in the universe.'],
+  ['🥛 Milky Way','The Milky Way is our galaxy. Our Sun and all planets are inside it, with more than 100 billion stars.'],
+  ['☄️ Asteroids and Comets','Asteroids are rocky pieces in space. Comets are icy balls that make a glowing tail when they come near the Sun.']
+];
+const topicSection = document.createElement('section');
+topicSection.innerHTML = '<h2>📚 Learn About Space</h2>';
+const topicGrid = document.createElement('div'); topicGrid.className = 'grid';
+topics.forEach(topic => {
+  const card = document.createElement('article'); card.className = 'card bounce';
+  card.innerHTML = '<h3>' + topic[0] + '</h3><p>' + topic[1] + '</p>';
+  topicGrid.appendChild(card);
+});
+topicSection.appendChild(topicGrid);
+document.querySelector('main').appendChild(topicSection);
+
+// Sound effects with Web Audio API - no sound files needed
+let soundOn = true, audioCtx = null;
+function playTone(freq, time, type, volume) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type || 'sine'; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(volume || 0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + time);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + time);
+  } catch (e) { /* sound not supported */ }
+}
+function popSound() { playTone(620, 0.12, 'sine', 0.14); setTimeout(() => playTone(880, 0.12, 'sine', 0.1), 70); }
+function correctSound() { [523,659,784].forEach((f,i) => setTimeout(() => playTone(f, 0.18, 'triangle', 0.14), i * 110)); }
+function wrongSound() { playTone(220, 0.25, 'sawtooth', 0.07); setTimeout(() => playTone(180, 0.3, 'sawtooth', 0.07), 140); }
+function chimeSound() { [1046,1318,1568].forEach((f,i) => setTimeout(() => playTone(f, 0.22, 'sine', 0.12), i * 80)); }
+function whooshSound() { playTone(300, 0.18, 'sine', 0.06); setTimeout(() => playTone(520, 0.18, 'sine', 0.06), 80); }
+const muteBtn = document.createElement('button');
+muteBtn.textContent = '🔊 Sound On';
+muteBtn.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:20;';
+muteBtn.addEventListener('click', () => { soundOn = !soundOn; muteBtn.textContent = soundOn ? '🔊 Sound On' : '🔇 Sound Off'; if (soundOn) popSound(); });
+document.body.appendChild(muteBtn);
+document.addEventListener('click', event => {
+  const el = event.target;
+  if (el === muteBtn) return;
+  if (el.id === 'catchStar') { chimeSound(); return; }
+  if (el.classList && el.classList.contains('option')) { el.classList.contains('correct') ? correctSound() : wrongSound(); return; }
+  if (el.closest && el.closest('.card')) { popSound(); return; }
+  if (el.tagName === 'BUTTON') whooshSound();
+});
