@@ -62,3 +62,14 @@ section:nth-of-type(2){animation-delay:.12s} section:nth-of-type(3){animation-de
 .memory-card { transition:.3s; }
 .memory-card:hover { transform:scale(1.07) rotate(2deg); }
 button:active { transform:scale(.95); }
+/* simple animations, kept light for kids */
+.shooting-star { display:none; }
+.mascot { animation:none; font-size:3rem; }
+.float { animation-duration:5s; filter:none; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.hero,section { animation:fadeUp .55s ease both; }
+.card:hover { transform:translateY(-4px); }
+.panel:hover { transform:none; }
+.memory-card:hover { transform:scale(1.03); }
+button:hover { transform:translateY(-1px); }
+#planetGrid .topic-photo { display:none; }
